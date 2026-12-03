@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk materials</title>
+
+<!--
+  ============================================================
+  EDIT ONLY THIS BLOCK (the CONFIG object inside the <script> at the bottom)
+  - Paste each URL between the quotes.
+  - A button with an empty URL is shown greyed out ("link not set").
+  - Local files also work: put the file next to index.html and
+    write just its name, e.g. "slides.pdf".
+  ============================================================
+-->
+
+<style>
+  :root {
+    ----bg: #f3efdd;
+      --surface: #17222a;
+      --text: #994239;
+      --muted:  #080f1b;
+      --line: #2a3a45;
+      --accent: #994239;
+      --accent-text: #080f1b;
+      --disabled-bg: #17c00e;
+      --disabled-text: #1495e6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #f3efdd;
+      --surface: #17222a;
+      --text: #994239;
+      --muted:  #080f1b;
+      --line: #2a3a45;
+      --accent: #994239;
+      --accent-text: #080f1b;
+      --disabled-bg: #17c00e;
+      --disabled-text: #1495e6;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  main { width: 100%; max-width: 560px; }
+  .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-bottom: 24px; }
+  .logos img { height: 90px; width: auto; max-width: 400px; object-fit: contain; display: block; }
+  h1 {
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    line-height: 1.2;
+    margin: 0 0 8px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .meta { color: var(--muted); margin: 0 0 32px; font-size: 0.95rem; }
+  .meta p { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  a.btn, .btn.off {
+    display: block;
+    padding: 16px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+  a.btn {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  a.btn:hover { filter: brightness(1.08); }
+  a.btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .btn .label { display: block; font-weight: 600; font-size: 1.05rem; }
+  .btn .hint { display: block; font-size: 0.87rem; opacity: 0.85; margin-top: 2px; }
+  .btn.off {
+    background: var(--disabled-bg);
+    color: var(--disabled-text);
+    border-color: transparent;
+    cursor: not-allowed;
+  }
+  footer { margin-top: 28px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logos" id="logos"></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <ul id="buttons"></ul>
+  <footer id="footer"></footer>
+</main>
+
+<script>
+/* ===================== EDIT HERE ===================== */
+const CONFIG = {
+  title:   "Čo je nové na ISSW 2026?",
+  event:   "Lavínová sobota, 5.12.2026",
+  footer:  "pre ďalšie otázky píšte na sulek20@uniba.sk",
+
+  logos: [
+    { src: "logos/logo.png", alt: "Logo" }   // add more: { src: "logos/other.svg", alt: "Name", href: "https://..." }
+  ],
+
+  links: {
+    presentation:   "https://docs.google.com/presentation/d/104KzRigzS-Ebc1EL46N6VDJyxOLkH4Po/edit?usp=sharing&ouid=114192510916006215341&rtpof=true&sd=true",   // e.g. "slides.pdf" or a full https:// URL
+    abstractsXls:   "https://docs.google.com/spreadsheets/d/1a01bflkddFiW90x9OHUUjt4Qli5QOcwc/edit?usp=sharing&ouid=114192510916006215341&rtpof=true&sd=true",   // abstracts summary spreadsheet (.xls / .xlsx)
+    abstractsPdf:   "https://www.issw2026.com/s/ISSW_2026_Technical_Program_WEB_POSTERS_V18_ORAL_NAMES_STANDARDIZED.pdf",   // abstracts as PDF
+    papers:         "https://arc.lib.montana.edu/snow-science/index.php"    // whole papers (folder, Zenodo record, etc.)
+  }
+};
+/* ===================================================== */
+
+const BUTTONS = [
+  { key: "presentation", label: "Prezentácia",             hint: "Slides (PDF)" },
+  { key: "abstractsXls", label: "Prehľad abstraktov",        hint: "Tabuľka, kde je zoznam abstraktov, kľúčových slov a rozdelenie do kategórii" },
+  { key: "abstractsPdf", label: "Abstrakty",                hint: "Zoznam abstraktov v PDF" },
+  { key: "papers",       label: "Celé príspevky",              hint: "Príspevky k daným abstraktom" }
+];
+
+document.title = CONFIG.title;
+document.getElementById("title").textContent = CONFIG.title;
+
+const logosEl = document.getElementById("logos");
+(CONFIG.logos || []).forEach(l => {
+  const img = document.createElement("img");
+  img.src = l.src;
+  img.alt = l.alt || "";
+  if (l.href) {
+    const a = document.createElement("a");
+    a.href = l.href; a.target = "_blank"; a.rel = "noopener";
+    a.appendChild(img);
+    logosEl.appendChild(a);
+  } else {
+    logosEl.appendChild(img);
+  }
+});
+
+const meta = document.getElementById("meta");
+[CONFIG.author, CONFIG.event].forEach(t => {
+  if (!t) return;
+  const p = document.createElement("p");
+  p.textContent = t;
+  meta.appendChild(p);
+});
+document.getElementById("footer").textContent = CONFIG.footer || "";
+
+const list = document.getElementById("buttons");
+BUTTONS.forEach(b => {
+  const url = (CONFIG.links[b.key] || "").trim();
+  const li = document.createElement("li");
+  const el = document.createElement(url ? "a" : "div");
+  el.className = url ? "btn" : "btn off";
+  if (url) {
+    el.href = url;
+    el.target = "_blank";
+    el.rel = "noopener";
+  }
+  const label = document.createElement("span");
+  label.className = "label";
+  label.textContent = b.label;
+  const hint = document.createElement("span");
+  hint.className = "hint";
+  hint.textContent = url ? b.hint : "Link not set";
+  el.append(label, hint);
+  li.appendChild(el);
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>
